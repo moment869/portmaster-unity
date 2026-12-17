@@ -36,6 +36,16 @@ jobs:
         run: |
           tools/asmpatch/build.sh
 
+      - name: Debug build output
+        run: |
+          echo "========== runtime/host/out =========="
+          ls -lah runtime/host/out/ || true
+
+          echo "========== Search ua_host =========="
+          find runtime -type f -name "ua_host" -ls
+
+          echo "========== Search host output =========="
+          find runtime/host -maxdepth 5 -type f | head -100 
       - name: Check runtime output
         run: |
           echo "=== Runtime output ==="
