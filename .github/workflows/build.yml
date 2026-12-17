@@ -1,0 +1,54 @@
+
+name: Build PortMaster Unity ARM64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout official source and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build ARM64 Unity runtime
+        run: |
+          ARCH=arm64 runtime/build.sh
+
+      - name: Build assembly analysis tool
+        run: |
+          tools/asmpatch/build.sh
+
+      - name: Check runtime output
+        run: |
+          echo "=== Runtime output ==="
+          find runtime/host/out -maxdepth 3 -type f -print
+          test -f runtime/host/out/ua_host
+
+      - name: Save build information
+        run: |
+          mkdir -p build-output
+          cp runtime/host/out/ua_host build-output/
+          git rev-parse HEAD > build-output/source-commit.txt
+          file build-output/ua_host
+          ls -lh build-output/
+
+      - name: Upload ARM64 runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: inside-portmaster-build-tools
+          path: build-output/
+          if-no-files-found: error
+          retention-days: 7
