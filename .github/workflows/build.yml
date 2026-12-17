@@ -55,7 +55,7 @@ jobs:
       - name: Save build information
         run: |
           mkdir -p build-output
-          cp runtime/host/out/ua_host build-output/
+          cp runtime/host/out/arm64/ua_host build-output/ua_host
           git rev-parse HEAD > build-output/source-commit.txt
           file build-output/ua_host
           ls -lh build-output/
