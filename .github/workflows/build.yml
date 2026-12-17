@@ -24,6 +24,8 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Build ARM64 Unity runtime
+        env:
+          BUILDKIT_PROGRESS: plain
         run: |
           ARCH=arm64 runtime/build.sh
 
