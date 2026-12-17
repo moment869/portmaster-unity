@@ -40,7 +40,7 @@ jobs:
         run: |
           echo "=== Runtime output ==="
           find runtime/host/out -maxdepth 3 -type f -print
-          test -f runtime/host/out/ua_host
+          test -f runtime/host/out/arm64/ua_host
 
       - name: Save build information
         run: |
